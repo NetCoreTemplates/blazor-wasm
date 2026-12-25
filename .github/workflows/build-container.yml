@@ -91,6 +91,12 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      # The runner also has newer SDKs, which dotnet uses unless a version is pinned
+      - name: Use .NET 8 SDK
+        run: |
+          echo '{"sdk":{"version":"8.0.100","rollForward":"latestFeature"}}' > global.json
+          dotnet --version
+
       - name: Build and push Docker image
         run: |
           dotnet publish --os linux --arch x64 -c Release -p:ContainerRepository=${{ env.image_repository_name }} -p:ContainerRegistry=ghcr.io -p:ContainerImageTags=latest -p:ContainerPort=80
